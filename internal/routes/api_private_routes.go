@@ -33,6 +33,8 @@ func ApiPrivateRoutes(c *fiber.App) {
 	settings.Delete("/branding/logo", handlers.DeleteBrandingLogo)
 	settings.Post("/branding/favicon", handlers.UploadBrandingFavicon)
 	settings.Delete("/branding/favicon", handlers.DeleteBrandingFavicon)
+	settings.Get("/oauth", handlers.GetOAuthSettings)
+	settings.Put("/oauth", handlers.UpdateOAuthSettings)
 	settings.Get("/:setting_key", handlers.GetSetting)
 	settings.Patch("/:setting_key", handlers.UpdateSetting)
 

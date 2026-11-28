@@ -2,7 +2,7 @@
   import { onMount } from 'svelte'
   import { page } from '$app/state'
   import { goto } from '$app/navigation'
-  import { apiPost } from '$lib/utils/api'
+  import { apiPost, apiGet } from '$lib/utils/api'
   import { cabinetAvailable } from '$lib/utils/cabinet'
   import { customerErrorKey } from '$lib/utils/customerErrors'
   import { handleNavigation } from '$lib/utils/navigation'
@@ -24,6 +24,12 @@
 
   onMount(async () => {
     available = await cabinetAvailable()
+    if (available) {
+      const res = await apiGet('/api/customer/oauth/enabled')
+      if (res.success && res.data?.providers) {
+        oauthProviders = res.data.providers
+      }
+    }
   })
 
   // Set by the sign-up form. Sign-up deliberately does not sign the new account
@@ -119,9 +125,27 @@
           </button>
         </form>
 
+        {#if oauthProviders.length > 0}
+          <div class="mt-8 border-t-4 border-black pt-8">
+            <p class="mb-4 text-center text-base font-black tracking-wide text-black uppercase">
+              {t('account.orSignInWith') || 'Or sign in with:'}
+            </p>
+            <div class="space-y-3">
+              {#each oauthProviders as provider}
+                <a
+                  href="/api/customer/oauth/{provider}"
+                  class="block w-full cursor-pointer border-4 border-black bg-white px-8 py-4 text-center text-xl font-black tracking-wider text-black uppercase transition-all duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[14px_14px_0px_0px_rgba(0,0,0,1)]"
+                >
+                  {provider === 'github' ? 'GitHub' : provider === 'google' ? 'Google' : provider}
+                </a>
+              {/each}
+            </div>
+          </div>
+        {/if}
+
         <p class="mt-8 text-center text-base font-black tracking-wide text-black uppercase">
           {t('account.noAccount')}
-          <a
+          <
             href="/signup"
             onclick={(e) => handleNavigation(e, '/signup')}
             class="ml-1 underline decoration-yellow-300 decoration-4 underline-offset-4 hover:decoration-black"

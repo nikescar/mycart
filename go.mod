@@ -3,6 +3,7 @@ module github.com/shurco/mycart
 go 1.26.1
 
 require (
+	github.com/coreos/go-oidc/v3 v3.11.0
 	github.com/go-ozzo/ozzo-validation/v4 v4.5.0
 	github.com/gofiber/contrib/v3/jwt v1.2.11
 	github.com/gofiber/contrib/v3/zerolog v1.1.12
@@ -21,14 +22,17 @@ require (
 	github.com/xhit/go-simple-mail/v2 v2.17.0
 	golang.org/x/crypto v0.59.0
 	golang.org/x/image v0.48.0
+	golang.org/x/oauth2 v0.24.0
 	modernc.org/sqlite v1.63.0
 )
 
 require (
+	cloud.google.com/go/compute/metadata v0.3.0 // indirect
 	github.com/KyleBanks/depth v1.2.1 // indirect
 	github.com/MicahParks/keyfunc/v2 v2.1.0 // indirect
 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
+	github.com/go-jose/go-jose/v4 v4.0.2 // indirect
 	github.com/go-openapi/jsonpointer v1.0.3 // indirect
 	github.com/go-openapi/jsonreference v1.0.3 // indirect
 	github.com/go-openapi/spec v1.0.1 // indirect

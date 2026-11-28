@@ -38,6 +38,10 @@ func ApiPublicRoutes(c *fiber.App) {
 	customer.Post("/signout", middleware.CustomerJWTProtected(), handlers.CustomerSignOut)
 	customer.Get("/me", middleware.CustomerJWTProtected(), handlers.CustomerMe)
 	customer.Get("/purchases", middleware.CustomerJWTProtected(), handlers.CustomerPurchases)
+	// OAuth login
+	customer.Get("/oauth/enabled", handlers.OAuthEnabledProviders)
+	customer.Get("/oauth/:provider", handlers.OAuthInitiate)
+	customer.Get("/oauth/:provider/callback", handlers.OAuthCallback)
 	// The file id is addressed on its own rather than under its product: the
 	// buyer knows which guide they clicked, not which product row it came from,
 	// and the endpoint looks the product up to check the entitlement anyway.

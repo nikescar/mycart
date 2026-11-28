@@ -13,6 +13,11 @@
     expire_hours: number
   }
 
+  interface OAuthSettings {
+    github: { enabled: boolean; client_id: string; client_secret: string }
+    google: { enabled: boolean; client_id: string; client_secret: string }
+  }
+
   // Stored in hours, edited in days: "how long does a buyer stay signed in" is
   // a question an operator answers in days, and the setting is only ever read
   // back by the session issuer.
@@ -24,11 +29,20 @@
   let sessionDays = $state(String(DEFAULT_DAYS))
   let formErrors = $state<Record<string, string>>({})
   let loading = $state(true)
+  let oauthData = $state<OAuthSettings>({
+    github: { enabled: false, client_id: '', client_secret: '' },
+    google: { enabled: false, client_id: '', client_secret: '' }
+  })
 
   onMount(async () => {
     formData = await loadSettings<AccountSettings>('account', formData)
     const days = Math.round((formData.expire_hours || DEFAULT_DAYS * HOURS_PER_DAY) / HOURS_PER_DAY)
     sessionDays = String(Math.min(Math.max(days, 1), MAX_DAYS))
+
+    // Load OAuth settings via custom endpoint
+    const oauth = await loadSettings<OAuthSettings>('oauth', oauthData)
+    if (oauth) oauthData = oauth
+
     loading = false
   })
 
@@ -45,6 +59,10 @@
       enabled: formData.enabled,
       expire_hours: days * HOURS_PER_DAY
     })
+  }
+
+  async function handleOAuthSubmit() {
+    await saveSettings('oauth', oauthData)
   }
 </script>
 
@@ -78,6 +96,15 @@
           <p class="mt-2 text-sm text-gray-500">{t('settings.sessionLifetimeDesc')}</p>
         </div>
 
+        <div class="pt-4">
+          <FormButton type="submit" name={t('common.save')} variant="primary" />
+        </div>
+      </form>
+    </Section>
+
+    <Section title="OAuth Login">
+      <form onsubmit={(e) => { e.preventDefault(); handleOAuthSubmit() }} class="max-w-2xl space-y-6">
+        <OAuthForm bind:oauth={oauthData} />
         <div class="pt-4">
           <FormButton type="submit" name={t('common.save')} variant="primary" />
         </div>

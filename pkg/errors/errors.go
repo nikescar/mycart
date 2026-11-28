@@ -20,6 +20,8 @@ const (
 
 	MsgCustomerNotFound   = "customer not found"
 	MsgCustomerEmailTaken = "customer email already registered"
+
+	MsgOAuthProviderNotFound = "oauth provider not found"
 )
 
 var (
@@ -38,4 +40,6 @@ var (
 
 	ErrCustomerNotFound   = errors.New(MsgCustomerNotFound)
 	ErrCustomerEmailTaken = errors.New(MsgCustomerEmailTaken)
+
+	ErrOAuthProviderNotFound = errors.New(MsgOAuthProviderNotFound)
 )

@@ -65,9 +65,13 @@ func (q *CustomerQueries) CreateCustomer(ctx context.Context, email, password, n
 		return nil, errors.ErrCustomerEmailTaken
 	}
 
-	hash, err := security.HashPassword(password)
-	if err != nil {
-		return nil, err
+	// OAuth customers have no password
+	var hash string
+	if password != "" {
+		hash, err = security.HashPassword(password)
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	customer := &models.Customer{
